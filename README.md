@@ -17,4 +17,4 @@ Feedback here is public.
 
 ## Rights
 
-Text, figures and results © 2026 Arnab Bhowmik, all rights reserved. The images contain modified Copernicus Sentinel-2 data and data from SEN2VENµS, Planet Labs PBC (Gironde and Mali, CC BY-NC 4.0), SEN2NEON and R. Jackisch (Zenodo 8283176, CC BY 4.0). The page layout follows the project page of [TerraZoom-RAE](https://terrazoom-rae.github.io/).
+Text, figures and results © 2026 Arnab Bhowmik, all rights reserved. The images contain modified Copernicus Sentinel-2 data and data from SEN2VENµS, Planet Labs PBC (PlanetScope and SkySat), SEN2NEON, the AI4EU vineyard surveys and R. Jackisch (Zenodo 8283176, CC BY 4.0). The page layout follows the project page of [TerraZoom-RAE](https://terrazoom-rae.github.io/).

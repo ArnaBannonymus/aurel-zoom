@@ -1,0 +1,20 @@
+# AUREL-Zoom: vegetation indices at a chosen resolution from Sentinel-2
+
+Website of my PhD research, by **Arnab Bhowmik**.
+
+**Open it here: https://arnabannonymus.github.io/aurel-zoom/**
+
+The results are preliminary and unpublished. The new network is still being trained and has no test result yet.
+
+## Give feedback
+
+You need a free GitHub account.
+
+- **Comment or ask:** open the [feedback page](https://github.com/ArnaBannonymus/aurel-zoom/issues/new/choose) and fill in a short form.
+- **Suggest a change to the text:** open [`index.html`](index.html), press the pencil, change the text and propose the change. I see it next to the old text and can accept it.
+
+Feedback here is public.
+
+## Rights
+
+Text, figures and results © 2026 Arnab Bhowmik, all rights reserved. The images contain modified Copernicus Sentinel-2 data and data from SEN2VENµS, Planet Labs PBC (Gironde and Mali, CC BY-NC 4.0), SEN2NEON and R. Jackisch (Zenodo 8283176, CC BY 4.0). The page layout follows the project page of [TerraZoom-RAE](https://terrazoom-rae.github.io/).

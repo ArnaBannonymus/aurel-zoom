@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AUREL-Zoom refines free 10 m Sentinel-2 images into finer vegetation maps. Preliminary PhD results by Arnab Bhowmik."><title>AUREL-Zoom: Vegetation Indices at a Chosen Resolution from Sentinel-2</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="bar"><nav aria-label="Sections"><a class="brand" href="#top"><i aria-hidden="true"></i>AUREL-Zoom</a><div id="nav"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#compare">Visual Comparisons</a><a href="#scale">Scale Control</a><a href="#metrics">Metrics</a><a href="#classes">Segmentation</a><a href="#rows">Vine Rows</a><a href="#bibtex">BibTeX</a></div></nav></header>
+<main id="top">
+<section class="hero"><h1>AUREL-Zoom: Vegetation Indices at a Chosen Resolution from Sentinel&#8209;2 Imagery</h1>
+<p class="who">Arnab Bhowmik</p><p class="aff">German Aerospace Center (DLR)</p>
+<p class="btns"><a class="btn" href="#bibtex">Cite</a><a class="btn" href="https://github.com/ArnaBannonymus/aurel-zoom/issues/new/choose">Give feedback</a></p>
+<div class="two" id="teaser"></div><p class="hint">Hover to move the dividers, or select a picture and use the arrow keys</p>
+<p class="lead"><b>I refine free 10 m Sentinel&#8209;2 images into finer vegetation maps and measure how far the added detail can be trusted.</b> Both places show NDVI, a number for how much green vegetation there is: pale means little, dark green means much. Sentinel&#8209;2 and plain interpolation are at the top. The finer reference image and AUREL-Zoom are at the bottom. <span id="lead2"></span></p></section>
+
+<section id="abstract"><h2>Abstract</h2><div class="txt">
+<p>Sentinel&#8209;2 is free and passes often, but one of its pixels covers 10 × 10 m. A farmer wants to see differences inside a field that are smaller than this. A drone shows them, but it is expensive to fly every week.</p>
+<p>I present <b>AUREL-Zoom</b>, a method that turns a Sentinel&#8209;2 image into maps of four bands and four vegetation indices at a resolution that I choose. It starts from my existing 5 m method, AUREL-VI-D, and learns only what has to be corrected. It is told the pixel size of the input and of the output in metres, and it gives a range of uncertainty for NDVI.</p>
+<p>I compare all methods with finer images from the VENµS, PlanetScope and SkySat satellites, from an aircraft and from drones. <span id="abs"></span></p></div></section>
+
+<section id="method"><h2>Method</h2><div class="txt"><p>Many fine maps fit the same coarse image. I therefore start from a map that I already know, correct it with a trained network, and use only as much of the correction as has proved useful on separate validation places.</p></div>
+<figure class="fig" id="dia"></figure>
+<div class="txt"><p class="cap"><b>Overview.</b> (a) From one Sentinel&#8209;2 image to an index map at the chosen resolution. (b) The three kinds of image pair I train with. (c) How I check a result. Blue parts already existed and stay frozen, orange parts are trained.</p>
+<h3>Starting from what I have</h3><p>AUREL-VI-D gives a first 5 m field and is never changed. Any gain is therefore measured against my own earlier method. If nothing helps on the validation places, the output is simply AUREL-VI-D.</p>
+<h3>Conditioning on physical scale</h3><p>“Four times finer” does not say enough: going from 10 m to 2.5 m needs other detail than going from 2 m to 0.5 m. The network is therefore told both pixel sizes in metres. This idea comes from <a href="https://terrazoom-rae.github.io/">TerraZoom-RAE</a>. I use it to correct vegetation indices, not to make sharp photographs.</p>
+<h3>Agreement with the observation</h3><p>If I average the fine map back to 10 m, it should be close to what the satellite measured. I check this for every map, and I can correct the difference fully or in part.</p></div></section>
+
+<section id="compare" class="alt"><h2>Visual Comparisons</h2><div class="txt"><p>Each picture shows one place four times: the Sentinel&#8209;2 input at the top left, a method you can choose at the top right, the finer reference image at the bottom left, and my method at the bottom right. The places run from the largest gain to the largest loss against interpolation, by a fixed rule, so the poor cases are shown too.</p></div>
+<div class="seg wide" id="ds" role="group" aria-label="Data source"></div>
+<div class="ctl"><label>Top right<select id="tr"></select></label><label>Bottom right<select id="br"></select></label><label>Show<select id="vw"></select></label></div><p class="hint">Hover to compare</p>
+<div class="car"><button class="arr l" id="p0" aria-label="Previous places">‹</button><div id="track"></div><button class="arr r" id="n0" aria-label="Next places">›</button></div>
+<div class="dots" id="dots"></div><div id="legend"></div><p class="note" id="note"></p></section>
+
+<section id="scale"><h2>Continuous Scale Control</h2><div class="txt"><p>AUREL-Zoom can produce a map at any pixel size from the same input. Here the 10 m input stays the same and only the requested size changes, from 9 m down to the finest size of the reference. AUREL-VI-D always gives 5 m, so its picture does not change.</p><p id="scnote"></p></div>
+<div class="thumbs" id="th"></div><p class="from">Source: <b>10 m / px</b> <span class="ar">⟶</span> Target: <b id="tg"></b> <em id="fx"></em></p>
+<div class="sl"><button id="play" class="pill">Play</button><div><input id="gsd" type="range" min="0" step="1" aria-label="Target pixel size"><div class="ticks" id="tk"></div></div></div>
+<div class="five" id="five"></div><p class="note" id="sn"></p></section>
+
+<section id="metrics" class="alt"><h2>Metrics</h2><div class="txt"><p id="mtext"></p></div><div class="txt" id="fr" hidden><h4>First results of AUREL-Zoom, validation places</h4><div class="scroll"><table id="ft"></table></div><p class="note" id="fn"></p><h4>Existing methods, test places</h4></div><div class="seg" id="mg" role="group" aria-label="Test group"></div><h4 id="mh"></h4><div class="scroll"><table id="mt"></table></div>
+<p class="key"><i class="b1"></i>Best <i class="b2"></i>Second best <i class="b3"></i>Third best &nbsp; ↑ higher is better &nbsp; ↓ lower is better</p><p class="note" id="mn"></p></section>
+
+<section id="classes"><h2>Colour-Coded Segmentation</h2><div class="txt"><p>A fixed statistical model, a Gaussian mixture, puts every cell into a group of cells that reflect light in a similar way. I use the same model for every image, so a colour means the same thing everywhere. If a method is good, its colours match the colours of the fine reference. The groups describe the measured light. They are not crop types or a diagnosis.</p></div>
+<div class="seg wide" id="cs" role="group" aria-label="Data source"></div><div class="five" id="cg"></div><div id="cl"></div>
+<div class="txt"><h4>Cells in the same group as the reference</h4><div class="scroll"><table id="ct"></table></div><p class="note">Mean over all test windows of each source. The vineyard camera has no blue band, so I use three NDVI groups there and eight spectral groups elsewhere. Do not compare the vineyard row with the others.</p></div></section>
+
+<section id="rows" class="alt"><h2>What Sentinel-2 Cannot Show</h2><div class="txt"><p>Vine rows are about 3 m apart, so one Sentinel&#8209;2 pixel covers about three of them and returns one average. After this averaging and the blur of the camera, practically nothing of the row pattern is left. A model can draw rows that look real, but it cannot know where they are.</p><p>An earlier drone flight can supply the position. I combine that flight with the new Sentinel&#8209;2 image and correct one shift between the two.</p></div>
+
+<div class="txt"><p class="cap">“Row position” is 1 when the rows are in the right place and 0 when they are unrelated. The earlier network is from my first, retired training run.</p><h4>Vine rows on the validation parcels</h4><div class="scroll"><table id="rt"></table></div><p class="note">The rows are in the right place with an earlier flight, but the NDVI values themselves did not become more accurate.</p></div></section>
+
+<section id="limits"><h2>Limits</h2><div class="txt"><ul id="lim"></ul></div></section>
+<section id="bibtex"><div class="txt"><div class="bh"><h2>BibTeX</h2><button id="cp">Copy BibTeX</button></div><pre id="bt">@techreport{Bhowmik2026AURELZoom,
+  author      = {Bhowmik, Arnab},
+  title       = {{AUREL-Zoom}: Vegetation Indices at a Chosen Resolution from Sentinel-2 Imagery},
+  institution = {German Aerospace Center (DLR)},
+  type        = {PhD technical research record},
+  year        = {2026},
+  note        = {Unpublished}
+}</pre></div></section></main>
+<footer><p>The layout of this page, the four-way viewer and the scale slider follow the project page of <a href="https://terrazoom-rae.github.io/">TerraZoom-RAE</a> by Asthana, Hou and Zwicker (2026, arXiv 2612.23633). The text, figures, code and results here are my own.</p><p>Data: contains modified Copernicus Sentinel&#8209;2 data; SEN2VENµS; PlanetScope (Gironde) and SkySat (Mali) images © Planet Labs PBC, CC BY-NC 4.0; SEN2NEON aircraft images; nursery survey by R. Jackisch, Zenodo 8283176, CC BY 4.0. Images were cropped, resampled and turned into index maps.</p><p>I do not show images from the vineyard drones or from PlanetScope over Brandenburg, because I have not cleared the rights. Their numbers are in the tables.</p><p class="sm" id="built"></p></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,23 @@
+name: Review comment
+description: Your opinion on the text, a figure or the method
+title: "Review: "
+labels: ["review"]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is it about?
+      options: ["Text on the website", "Figure or table", "Method", "General impression"]
+    validations: {required: true}
+  - type: input
+    id: place
+    attributes: {label: "Where?", placeholder: "Section or picture"}
+  - type: textarea
+    id: comment
+    attributes: {label: "Your comment", description: "You can drag screenshots in here."}
+    validations: {required: true}
+  - type: dropdown
+    id: weight
+    attributes:
+      label: How important is it?
+      options: ["Must be changed", "Should be changed", "Small suggestion", "Praise"]

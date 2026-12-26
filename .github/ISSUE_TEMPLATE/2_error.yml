@@ -1,0 +1,16 @@
+name: Something is wrong
+description: A wrong number, statement, reference or picture
+title: "Error: "
+labels: ["bug"]
+body:
+  - type: input
+    id: place
+    attributes: {label: "Where is it?", placeholder: "Section or picture"}
+    validations: {required: true}
+  - type: textarea
+    id: wrong
+    attributes: {label: "What is wrong?"}
+    validations: {required: true}
+  - type: textarea
+    id: right
+    attributes: {label: "What should it be, and how do you know?"}

@@ -4,7 +4,7 @@ Website of my PhD research, by **Arnab Bhowmik**.
 
 **Open it here: https://arnabannonymus.github.io/aurel-zoom/**
 
-The results are preliminary and unpublished. The new network is still being trained and has no test result yet.
+The results are unpublished. The final test ran on 28 December 2026, and the page shows every test group, including the ones where the method does not help.
 
 ## Give feedback
 

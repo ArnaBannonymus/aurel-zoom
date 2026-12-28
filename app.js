@@ -29,3 +29,5 @@ mk($('#cs'),tabsOf(SHOW),SHOW[0],cls);cls(SHOW[0]);const pc=v=>(100*v).toFixed(1
 $('#rt').replaceChildren(row(['Method','Position ↑','Strength','NDVI RMSE ↓'],'th'),...D.rows.map(r=>row(r)));
 $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText($('#bt').textContent);e.target.textContent='Copied'}catch{getSelection().selectAllChildren($('#bt'));e.target.textContent='Selected, press ⌘C'}};
 const A=[...document.querySelectorAll('#nav a')],mark=()=>{let c=null;for(const a of A)if($(a.hash).getBoundingClientRect().top<innerHeight*.35)c=a;A.forEach(a=>a.classList.toggle('on',a===c))};addEventListener('scroll',mark,{passive:true});mark();
+/* main result: four indices */
+(()=>{const t=$('#ix');if(!D.indices){$('#indices').hidden=true;return}t.append(E('tr',{},E('th',{},'Finer reference'),...['NDVI','GNDVI','EVI2','SAVI'].map(x=>E('th',{},x))));for(const[n,s,c]of D.indices){const few=c[0][1]==='too few clusters';t.append(E('tr',{},E('td',{},n+(few?'*':''),E('small',{},s)),...c.map(([p,v,a,b])=>E('td',{className:v==='better'?'good':v==='worse'?'bad':''},(p<0?'−':'+')+Math.abs(p).toFixed(1)+'%',E('small',{},a.toFixed(3)+' → '+b.toFixed(3))))))}})();

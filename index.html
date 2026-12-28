@@ -1,18 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="AUREL-Zoom refines free 10 m Sentinel-2 images into finer vegetation maps. Preliminary PhD results by Arnab Bhowmik."><title>AUREL-Zoom: Vegetation Indices at a Chosen Resolution from Sentinel-2</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="bar"><nav aria-label="Sections"><a class="brand" href="#top"><i aria-hidden="true"></i>AUREL-Zoom</a><div id="nav"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#compare">Visual Comparisons</a><a href="#scale">Scale Control</a><a href="#metrics">Metrics</a><a href="#classes">Segmentation</a><a href="#rows">Vine Rows</a><a href="#bibtex">BibTeX</a></div></nav></header>
+<meta name="description" content="AUREL-Zoom refines free 10 m Sentinel-2 images into finer maps of four vegetation indices. PhD research by Arnab Bhowmik."><title>AUREL-Zoom: Vegetation Indices at a Chosen Resolution from Sentinel-2</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="bar"><nav aria-label="Sections"><a class="brand" href="#top"><i aria-hidden="true"></i>AUREL-Zoom</a><div id="nav"><a href="#abstract">Abstract</a><a href="#indices">Index Results</a><a href="#method">Method</a><a href="#compare">Visual Comparisons</a><a href="#scale">Scale Control</a><a href="#metrics">Metrics</a><a href="#classes">Segmentation</a><a href="#rows">Vine Rows</a><a href="#bibtex">BibTeX</a></div></nav></header>
 <main id="top">
 <section class="hero"><h1>AUREL-Zoom: Vegetation Indices at a Chosen Resolution from Sentinel&#8209;2 Imagery</h1>
 <p class="who">Arnab Bhowmik</p><p class="aff">German Aerospace Center (DLR)</p>
 <p class="btns"><a class="btn" href="#bibtex">Cite</a><a class="btn" href="https://github.com/ArnaBannonymus/aurel-zoom/issues/new/choose">Give feedback</a></p>
 <div class="two" id="teaser"></div><p class="hint">Hover to move the dividers, or select a picture and use the arrow keys</p>
-<p class="lead"><b>I refine free 10 m Sentinel&#8209;2 images into finer vegetation maps and measure how far the added detail can be trusted.</b> Both places show NDVI, a number for how much green vegetation there is: pale means little, dark green means much. Sentinel&#8209;2 and plain interpolation are at the top. The finer reference image and AUREL-Zoom are at the bottom. <span id="lead2"></span></p></section>
+<p class="lead"><b>I refine free 10 m Sentinel&#8209;2 images into finer maps of four vegetation indices: NDVI, GNDVI, EVI2 and SAVI. The target is correct index values, not a sharper picture.</b> Both places show NDVI, a number for how much green vegetation there is: pale means little, dark green means much. Sentinel&#8209;2 and plain interpolation are at the top. The finer reference image and AUREL-Zoom are at the bottom. <span id="lead2"></span></p></section>
 
 <section id="abstract"><h2>Abstract</h2><div class="txt">
 <p>Sentinel&#8209;2 is free and passes often, but one of its pixels covers 10 × 10 m. A farmer wants to see differences inside a field that are smaller than this. A drone shows them, but it is expensive to fly every week.</p>
 <p>I present <b>AUREL-Zoom</b>, a method that turns a Sentinel&#8209;2 image into maps of four bands and four vegetation indices at a resolution that I choose. It starts from my existing 5 m method, AUREL-VI-D, and learns only what has to be corrected. It is told the pixel size of the input and of the output in metres, and it gives a range of uncertainty for NDVI.</p>
 <p>I compare all methods with finer images from the VENµS, PlanetScope and SkySat satellites, from an aircraft and from drones. <span id="abs"></span></p></div></section>
+
+<section id="indices" class="alt"><h2>Vegetation Index Results</h2><div class="txt"><p>This is the main result. The table shows how the error of each index changes when I replace my existing method, AUREL-VI-D, with AUREL-Zoom. <b>A minus sign is an improvement.</b> The small numbers are the typical error (RMSE) before and after, in index units.</p></div>
+<div class="scroll"><table id="ix"></table></div>
+<p class="key"><i class="good"></i>Reliably better <i class="bad"></i>Reliably worse &nbsp; No colour: no clear difference, or too few independent places to decide</p>
+<div class="txt"><p class="note">Test places only, never used for training or for choosing settings. Every site has the same weight. NDVI was the main measure fixed before the test, and the other three indices check whether the result depends on that choice. The two groups marked * have too few independent places for a verdict.</p>
+<ul><li><b>NDVI</b> compares red and near-infrared light and shows how much green vegetation there is.</li><li><b>GNDVI</b> uses green instead of red and reacts more to chlorophyll.</li><li><b>EVI2</b> is less affected by soil and by very dense plants.</li><li><b>SAVI</b> corrects for bare soil between plants.</li></ul></div></section>
 
 <section id="method"><h2>Method</h2><div class="txt"><p>Many fine maps fit the same coarse image. I therefore start from a map that I already know, correct it with a trained network, and use only as much of the correction as has proved useful on separate validation places.</p></div>
 <figure class="fig" id="dia"></figure>

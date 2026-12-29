@@ -17,3 +17,4 @@ button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var
 #nav{scrollbar-width:none}#nav::-webkit-scrollbar{display:none}.bar,.bar nav{overflow-y:hidden;scrollbar-width:none}.bar nav::-webkit-scrollbar{display:none}
 
 #ix td small{display:block;font-size:12px;font-weight:400;color:var(--ink)}#ix td{font-size:16px}#ix td.good{background:#cfe8d2;font-weight:700}#ix td.bad{background:#f6c9c4;font-weight:700}.key i.good{background:#cfe8d2}.key i.bad{background:#f6c9c4}
+.cmp th,.cmp td{text-align:left;white-space:normal;vertical-align:top;min-width:150px}
